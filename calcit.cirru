@@ -328,7 +328,12 @@
           :code $ quote $ defn focused? (id)
             let
                 value $ &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |focused id
-              if (bool? value) value $ raise "|Paint focused? expected a Bool"
+              match (edn:from-dynamic value)
+                (:ok edn)
+                  match edn
+                    (:bool result) result
+                    _ $ raise "|Paint focused? expected a Bool"
+                _ $ raise "|Paint focused? expected a Bool"
           :examples $ []
           :schema $ quote $ Fn String (-> Bool)
         'launch-canvas! $ %{} 'CodeEntry (:doc |)
@@ -538,7 +543,12 @@
           :code $ quote $ defn read-clipboard-text! ()
             let
                 value $ &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |read_clipboard_text
-              if (string? value) value $ raise "|Paint clipboard read expected a String"
+              match (edn:from-dynamic value)
+                (:ok edn)
+                  match edn
+                    (:string result) result
+                    _ $ raise "|Paint clipboard read expected a String"
+                _ $ raise "|Paint clipboard read expected a String"
           :examples $ []
           :schema $ quote $ Fn (-> String)
         'render-to-png! $ %{} 'CodeEntry (:doc |)
