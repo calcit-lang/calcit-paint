@@ -347,6 +347,7 @@
           :doc "|Launch the configured single Paint window with a nominal PaintEvent callback."
           :code $ quote $ defn launch-canvas-typed! (options cb)
             &blocking-dylib-edn-fn (get-dylib-path |/dylibs/libcalcit_paint) |launch_canvas_typed options $ fn (event)
+              hint-fn $ Fn Any $ -> Tag
               cb $ decode-paint-event-wire event
               , :handled
             , &unit
