@@ -121,9 +121,9 @@
         'PaintTarget $ %{} 'CodeEntry
           :doc "|Application-defined target values kept at one explicit open boundary."
           :code $ quote $ defstruct PaintTarget
-            :action $ Option Dynamic
-            :path $ Option Dynamic
-            :data $ Option Dynamic
+            :action $ Option PaintValue
+            :path $ Option PaintValue
+            :data $ Option PaintValue
           :examples $ []
           :schema $ quote StructDef
         'PaintTextInputEvent $ %{} 'CodeEntry
@@ -135,6 +135,10 @@
             :target calcit-paint.core/PaintTarget
           :examples $ []
           :schema $ quote StructDef
+        'PaintValue $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defunion PaintValue Tag String Number Bool (List PaintValue) (Set PaintValue) (Map PaintValue PaintValue)
+          :examples $ []
+          :schema $ quote UnionDef
         'PaintWindowCloseEvent $ %{} 'CodeEntry (:doc "|Typed exactly-once window close payload.")
           :code $ quote $ defstruct PaintWindowCloseEvent (:reason Tag)
           :examples $ []
@@ -343,6 +347,7 @@
             -> Unit
             :generics R
             :features :io :state
+            :open :host
         'launch-canvas-typed! $ %{} 'CodeEntry
           :doc "|Launch the configured single Paint window with a nominal PaintEvent callback."
           :code $ quote $ defn launch-canvas-typed! (options cb)
@@ -368,6 +373,7 @@
             -> Unit
             :generics R
             :features :io :state
+            :open :host
         'measure-paragraph! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn measure-paragraph! (data)
             decode-map-as
@@ -1155,7 +1161,12 @@
         'handle-target-event! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn handle-target-event! (kind target captured?)
             match
-              .unwrap-or (:action target) :none
+              match (:action target)
+                (:some action)
+                  match action
+                    (Tag tag) tag
+                    _ :none
+                (:none) :none
               :focus-first $ focus! |field-a
               :export-snapshot $ export-offscreen-demo!
               :clipboard-copy $ do (write-clipboard-text! "|Calcit Paint clipboard / 剪贴板") (reset! *clipboard-status "|copied: Calcit Paint clipboard / 已复制") (reset! *pointer-dirty? true) (request-frame!)
@@ -1741,9 +1752,9 @@
         'ButtonOptions $ %{} 'CodeEntry
           :doc "|Options for an accessible touch button: explicit id/label/geometry plus optional target, enabled state, and colors. / 可访问触摸按钮的选项：显式 id/label/geometry，以及可选 target、enabled 状态与颜色。"
           :code $ quote $ defstruct ButtonOptions (:id String) (:label String) (:x Number) (:y Number) (:dx Number) (:dy Number)
-            :action $ Option Dynamic
-            :path $ Option Dynamic
-            :data $ Option Dynamic
+            :action $ Option PaintValue
+            :path $ Option PaintValue
+            :data $ Option PaintValue
             :enabled? $ Option Bool
             :fill-color $ Option $ List Number
             :text-color $ Option $ List Number
@@ -1773,9 +1784,9 @@
           :doc "|Options for an explicit :text-input focus area with an accessibility value. / 显式 :text-input focus area 的选项，带无障碍 value。"
           :code $ quote $ defstruct TextInputOptions (:id String) (:label String) (:value String) (:x Number) (:y Number) (:dx Number) (:dy Number)
             :tab-index $ Option Number
-            :action $ Option Dynamic
-            :path $ Option Dynamic
-            :data $ Option Dynamic
+            :action $ Option PaintValue
+            :path $ Option PaintValue
+            :data $ Option PaintValue
             :enabled? $ Option Bool
             :fill-color $ Option $ List Number
             :line-color $ Option $ List Number
@@ -1787,15 +1798,15 @@
         'TouchContainerOptions $ %{} 'CodeEntry
           :doc "|Options for a labelled accessible touch container, including an optional :role, stroke, and nested children. / 带标签的可访问 touch 容器选项，包含可选 :role、描边与嵌套 children。"
           :code $ quote $ defstruct TouchContainerOptions (:id String) (:label String) (:role Tag) (:x Number) (:y Number) (:dx Number) (:dy Number)
-            :action $ Option Dynamic
-            :path $ Option Dynamic
-            :data $ Option Dynamic
+            :action $ Option PaintValue
+            :path $ Option PaintValue
+            :data $ Option PaintValue
             :cursor $ Option Tag
             :enabled? $ Option Bool
             :fill-color $ Option $ List Number
             :line-color $ Option $ List Number
             :line-width $ Option Number
-            :children $ Option $ List Dynamic
+            :children $ Option $ List PaintValue
             :text-color $ Option $ List Number
             :text-size $ Option Number
           :examples $ []
@@ -1819,7 +1830,7 @@
                 scene $ button $ ButtonOptions :id |example-button :label |Save :x 40 :y 40 :dx 120 :dy 36
               assert= ([]) (validate-scene scene)
           :schema $ quote $ Fn ButtonOptions
-            -> $ Map Tag Dynamic
+            -> $ Map Tag PaintValue
           :tests $ []
             %{} 'TestEntry (:name |builds-valid-button)
               :code $ quote $ let
@@ -1866,10 +1877,10 @@
                     :size text-size
                     :baseline :middle
                     :align :center
-                Map Tag SceneField
+                Map Tag PaintValue
           :examples $ []
           :schema $ quote $ Fn ButtonOptions
-            -> $ Map Tag SceneField
+            -> $ Map Tag PaintValue
         'demo-scene $ %{} 'CodeEntry
           :doc "|Compose all scene builders into one validated scene that also works with render-to-png!. / 将所有 scene builder 组合为一个可校验、也可直接用于 render-to-png! 的场景。"
           :code $ quote $ defn demo-scene ()
@@ -1884,7 +1895,7 @@
             assert= ([])
               validate-scene $ demo-scene
           :schema $ quote $ Fn
-            -> $ Map Tag Dynamic
+            -> $ Map Tag PaintValue
           :tests $ [] $ %{} 'TestEntry (:name |composes-valid-scene)
             :code $ quote $ do
               assert= ([])
@@ -1942,41 +1953,37 @@
                 text-color $ .unwrap-or (:text-color options) ([] 0 0 98)
                 text-size $ .unwrap-or (:text-size options) 18
                 enabled? $ .unwrap-or (:enabled? options) true
-                target $ .merge
-                  if
-                    .some? $ :action options
-                    {} $ :action $ .unwrap (:action options)
-                    {}
-                  .merge
-                    if
-                      .some? $ :path options
-                      {} $ :path $ .unwrap (:path options)
-                      {}
-                    if
-                      .some? $ :data options
-                      {} $ :data $ .unwrap (:data options)
-                      {}
-                base $ {} (:type :focus-area) (:focus-id id) (:tab-index tab-index) (:text-input? true)
-                  :position $ [] x y
-                  :dx $ :dx options
-                  :dy $ :dy options
-                  :fill-color fill-color
-                  :line-color line-color
-                  :line-width line-width
-                  :accessibility $ {} (:id id) (:role :text-input) (:label label) (:value value) (:enabled? enabled?) (:focusable? true)
-                  :children $ [] $ {} (:type :text) (:text value)
+                base $ decode-map-as
+                  {} (:type :focus-area) (:focus-id id) (:tab-index tab-index) (:text-input? true)
                     :position $ [] x y
-                    :color text-color
-                    :size text-size
-                    :baseline :middle
-                    :align :center
-              .merge base target
+                    :dx $ :dx options
+                    :dy $ :dy options
+                    :fill-color fill-color
+                    :line-color line-color
+                    :line-width line-width
+                    :accessibility $ {} (:id id) (:role :text-input) (:label label) (:value value) (:enabled? enabled?) (:focusable? true)
+                    :children $ [] $ {} (:type :text) (:text value)
+                      :position $ [] x y
+                      :color text-color
+                      :size text-size
+                      :baseline :middle
+                      :align :center
+                  Map Tag PaintValue
+                with-action $ match (:action options)
+                  (:some action) (assoc base :action action)
+                  (:none) base
+                with-path $ match (:path options)
+                  (:some path) (assoc with-action :path path)
+                  (:none) with-action
+              match (:data options)
+                (:some data) (assoc with-path :data data)
+                (:none) with-path
           :examples $ [] $ quote
             let
                 scene $ text-input-focus-area $ TextInputOptions :id |example-editor :label |Editor :value |Draft :x 40 :y 160 :dx 220 :dy 40
               assert= ([]) (validate-scene scene)
           :schema $ quote $ Fn TextInputOptions
-            -> $ Map Tag Dynamic
+            -> $ Map Tag PaintValue
           :tests $ [] $ %{} 'TestEntry (:name |builds-valid-text-input)
             :code $ quote $ let
                 scene $ text-input-focus-area $ TextInputOptions :id |test-editor :label |Editor :value |Draft :x 1 :y 2 :dx 10 :dy 20
@@ -1996,47 +2003,44 @@
                 text-size $ .unwrap-or (:text-size options) 14
                 enabled? $ .unwrap-or (:enabled? options) true
                 children $ .unwrap-or (:children options) ([])
-                label-child $ {} (:type :text) (:text label)
-                  :position $ [] x y
-                  :color text-color
-                  :size text-size
-                  :baseline :middle
-                  :align :center
-                stroke $ if
-                  .some? $ :line-color options
-                  {}
-                    :line-color $ .unwrap $ :line-color options
-                    :line-width $ .unwrap-or (:line-width options) 1
-                  {}
-                target $ .merge
-                  if
-                    .some? $ :action options
-                    {} $ :action $ .unwrap (:action options)
-                    {}
-                  .merge
-                    if
-                      .some? $ :path options
-                      {} $ :path $ .unwrap (:path options)
-                      {}
-                    if
-                      .some? $ :data options
-                      {} $ :data $ .unwrap (:data options)
-                      {}
-                base $ {} (:type :touch-area)
-                  :position $ [] x y
-                  :dx $ :dx options
-                  :dy $ :dy options
-                  :cursor $ .unwrap-or (:cursor options) :default
-                  :fill-color fill-color
-                  :accessibility $ {} (:id id) (:role role) (:label label) (:enabled? enabled?)
-                  :children $ .prepend children label-child
-              .merge (.merge base stroke) target
+                label-child $ decode-map-as
+                  {} (:type :text) (:text label)
+                    :position $ [] x y
+                    :color text-color
+                    :size text-size
+                    :baseline :middle
+                    :align :center
+                  , PaintValue
+                base $ decode-map-as
+                  {} (:type :touch-area)
+                    :position $ [] x y
+                    :dx $ :dx options
+                    :dy $ :dy options
+                    :cursor $ .unwrap-or (:cursor options) :default
+                    :fill-color fill-color
+                    :accessibility $ {} (:id id) (:role role) (:label label) (:enabled? enabled?)
+                    :children $ .prepend children label-child
+                  Map Tag PaintValue
+                with-stroke $ match (:line-color options)
+                  (:some line-color)
+                    -> base (assoc :line-color line-color)
+                      assoc :line-width $ .unwrap-or (:line-width options) 1
+                  (:none) base
+                with-action $ match (:action options)
+                  (:some action) (assoc with-stroke :action action)
+                  (:none) with-stroke
+                with-path $ match (:path options)
+                  (:some path) (assoc with-action :path path)
+                  (:none) with-action
+              match (:data options)
+                (:some data) (assoc with-path :data data)
+                (:none) with-path
           :examples $ [] $ quote
             let
                 scene $ touch-container $ TouchContainerOptions :id |example-card :label |Card :role :button :x 40 :y 100 :dx 160 :dy 48
               assert= ([]) (validate-scene scene)
           :schema $ quote $ Fn TouchContainerOptions
-            -> $ Map Tag Dynamic
+            -> $ Map Tag PaintValue
           :tests $ [] $ %{} 'TestEntry (:name |builds-valid-container)
             :code $ quote $ let
                 scene $ touch-container $ TouchContainerOptions :id |test-card :label |Card :role :button :x 1 :y 2 :dx 10 :dy 20
@@ -2044,7 +2048,7 @@
               , &unit
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns calcit-paint.ui
-          :require $ calcit-paint.core :refer $ validate-scene
+          :require $ calcit-paint.core :refer $ validate-scene PaintValue
     'calcit-paint.util $ %{} 'FileEntry
       :defs $ {}
         'get-dylib-ext $ %{} 'CodeEntry (:doc |)
