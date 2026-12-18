@@ -352,7 +352,7 @@
           :doc "|Launch the configured single Paint window with a nominal PaintEvent callback."
           :code $ quote $ defn launch-canvas-typed! (options cb)
             &blocking-dylib-edn-fn (get-dylib-path |/dylibs/libcalcit_paint) |launch_canvas_typed options $ fn (event)
-              hint-fn $ Fn Any $ -> Tag
+              fn-type $ Fn Any $ -> Tag
               cb $ decode-paint-event-wire event
               , :handled
             , &unit
@@ -731,7 +731,7 @@
                           :children $ [] $ {} (:type :blend) (:mode :screen)
                             :children $ -> (range 48)
                               map $ fn (i)
-                                hint-fn $ Fn Number $ -> ArtSceneValue
+                                fn-type $ Fn Number $ -> ArtSceneValue
                                 let
                                     x $ + 70 $ * 820
                                       seeded-unit seed $ + 10 $ * i 3
@@ -756,7 +756,7 @@
                               :radius $ * 0.12 phase
                               :children $ -> (range 16)
                                 map $ fn (i)
-                                  hint-fn $ Fn Number $ -> ArtSceneValue
+                                  fn-type $ Fn Number $ -> ArtSceneValue
                                   let
                                       angle $ + (* i 0.392699)
                                         * 0.08 $ sin $ + phase i
@@ -781,7 +781,7 @@
                           :color $ [] secondary-hue 94 78 0.9
                           :stops $ -> (range 160)
                             map $ fn (i)
-                              hint-fn $ Fn Number $ -> ArtSceneValue
+                              fn-type $ Fn Number $ -> ArtSceneValue
                               let
                                   angle $ * i 0.08
                                   radius $ + 224 $ * 22
