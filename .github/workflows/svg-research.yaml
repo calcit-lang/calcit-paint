@@ -27,11 +27,10 @@ jobs:
           toolchain: stable
           components: rustfmt
           cache: false
-      - uses: calcit-lang/setup-calcit@v1.5.2
+      - uses: calcit-lang/setup-calcit@v1.6.1
         with:
           deps-file: deps.cirru
           tools: calcit,caps
-          caps-version: "0.1.2"
       - name: Install native probe dependencies
         run: |
           sudo rm -f /etc/apt/sources.list.d/google-chrome.list
