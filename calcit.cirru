@@ -3,10 +3,8 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |calcit-paint
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'calcit-paint.creative-art/main!) (:mode :native) (:reload-fn 'calcit-paint.creative-art/reload!) (:target :native)
-      :feature-policy $ {}
+    {} (:init-fn 'calcit-paint.creative-art/main!) (:reload-fn 'calcit-paint.creative-art/reload!) (:target :native)
       :modules $ []
-      :type-slots $ {}
   :files $ {}
     'calcit-paint.core $ %{} 'FileEntry
       :defs $ {}
@@ -17,37 +15,31 @@
             :selection-start $ Option Number
             :selection-end $ Option Number
             :text $ Option String
-          :examples $ []
           :schema $ quote StructDef
         'PaintEvent $ %{} 'CodeEntry
           :doc "|Nominal exhaustive event protocol for typed Paint callbacks, including system theme observations. / 用于强类型 Paint callback 的 nominal 穷尽事件协议，包含系统主题观测。"
           :code $ quote $ defenum PaintEvent (:ready) (:frame calcit-paint.core/PaintFrameEvent) (:mouse-down calcit-paint.core/PaintPointerEvent) (:mouse-up calcit-paint.core/PaintPointerEvent) (:mouse-move calcit-paint.core/PaintPointerEvent) (:mouse-leave calcit-paint.core/PaintPointerEvent) (:mouse-wheel calcit-paint.core/PaintPointerEvent) (:pointer-enter calcit-paint.core/PaintPointerEvent) (:pointer-leave calcit-paint.core/PaintPointerEvent) (:pointer-cancel calcit-paint.core/PaintPointerEvent) (:key-down calcit-paint.core/PaintKeyboardEvent) (:key-up calcit-paint.core/PaintKeyboardEvent) (:focus-in calcit-paint.core/PaintFocusEvent) (:focus-out calcit-paint.core/PaintFocusEvent) (:ime-enabled calcit-paint.core/PaintTextInputEvent) (:ime-disabled calcit-paint.core/PaintTextInputEvent) (:composition-start calcit-paint.core/PaintTextInputEvent) (:composition-update calcit-paint.core/PaintTextInputEvent) (:composition-end calcit-paint.core/PaintTextInputEvent) (:text-input calcit-paint.core/PaintTextInputEvent) (:file-hover calcit-paint.core/PaintFileEvent) (:file-drop calcit-paint.core/PaintFileEvent) (:file-hover-cancel calcit-paint.core/PaintFileHoverCancelEvent) (:file-dialog-result calcit-paint.core/PaintFileDialogEvent) (:accessibility-action calcit-paint.core/PaintAccessibilityActionEvent) (:window-focus) (:window-blur) (:resize calcit-paint.core/PaintWindowMetricsEvent) (:scale-factor calcit-paint.core/PaintWindowMetricsEvent) (:window-theme calcit-paint.core/PaintWindowThemeEvent) (:window-title-applied calcit-paint.core/PaintWindowTitleEvent) (:window-size-request calcit-paint.core/PaintWindowSizeEvent) (:window-close calcit-paint.core/PaintWindowCloseEvent)
-          :examples $ []
           :schema $ quote EnumDef
         'PaintEventFfi $ %{} 'CodeEntry
           :doc "|Internal generic envelope received from the native typed-event transport."
           :code $ quote $ defenum PaintEventFfi (:generics Raw) (:ready) (:frame Raw) (:mouse-down Raw) (:mouse-up Raw) (:mouse-move Raw) (:mouse-leave Raw) (:mouse-wheel Raw) (:pointer-enter Raw) (:pointer-leave Raw) (:pointer-cancel Raw) (:key-down Raw) (:key-up Raw) (:focus-in Raw) (:focus-out Raw) (:ime-enabled Raw) (:ime-disabled Raw) (:composition-start Raw) (:composition-update Raw) (:composition-end Raw) (:text-input Raw) (:file-hover Raw) (:file-drop Raw) (:file-hover-cancel Raw) (:file-dialog-result Raw) (:accessibility-action Raw) (:window-focus) (:window-blur) (:resize Raw) (:scale-factor Raw) (:window-theme Raw) (:window-title-applied Raw) (:window-size-request Raw) (:window-close Raw)
-          :examples $ []
           :schema $ quote EnumDef
         'PaintFileDialogEvent $ %{} 'CodeEntry
           :doc "|Typed terminal native-dialog result. Status is :selected, :cancelled, or :failed. / 强类型原生对话框终态结果。status 为 :selected、:cancelled 或 :failed。"
           :code $ quote $ defstruct PaintFileDialogEvent (:request-id String) (:operation Tag) (:status Tag)
             :path $ Option FsPath
             :error $ Option String
-          :examples $ []
           :schema $ quote StructDef
         'PaintFileDialogEventWire $ %{} 'CodeEntry
           :doc "|Internal UTF-8 native dialog result decoded before constructing a nominal FsPath. / 内部 UTF-8 原生对话框结果，在构造 nominal FsPath 前解码。"
           :code $ quote $ defstruct PaintFileDialogEventWire (:request-id String) (:operation Tag) (:status Tag)
             :path $ Option String
             :error $ Option String
-          :examples $ []
           :schema $ quote StructDef
         'PaintFileDialogFilter $ %{} 'CodeEntry
           :doc "|One native file dialog filter with a human label and extensions without leading dots. / 原生文件对话框过滤器，含人类可读标签与不带前导点的扩展名。"
           :code $ quote $ defstruct PaintFileDialogFilter (:name String)
             :extensions $ List String
-          :examples $ []
           :schema $ quote StructDef
         'PaintFileDialogOptions $ %{} 'CodeEntry
           :doc "|Strict native dialog request options; request-id is echoed by the terminal result event. / 严格原生对话框请求配置；request-id 会在终态结果事件中原样返回。"
@@ -56,44 +48,36 @@
             :directory $ Option FsPath
             :file-name $ Option String
             :filters $ List calcit-paint.core/PaintFileDialogFilter
-          :examples $ []
           :schema $ quote StructDef
         'PaintFileEvent $ %{} 'CodeEntry
           :doc "|Typed file hover/drop payload with a nominal Calcit filesystem path."
           :code $ quote $ defstruct PaintFileEvent (:path FsPath) (:x Number) (:y Number) (:modifiers calcit-paint.core/PaintModifiers)
-          :examples $ []
           :schema $ quote StructDef
         'PaintFileEventWire $ %{} 'CodeEntry
           :doc "|Internal UTF-8 wire payload decoded before constructing a nominal FsPath."
           :code $ quote $ defstruct PaintFileEventWire (:path String) (:x Number) (:y Number) (:modifiers calcit-paint.core/PaintModifiers)
-          :examples $ []
           :schema $ quote StructDef
         'PaintFileHoverCancelEvent $ %{} 'CodeEntry
           :doc "|Typed file-hover cancellation payload without a fabricated path."
           :code $ quote $ defstruct PaintFileHoverCancelEvent (:x Number) (:y Number) (:modifiers calcit-paint.core/PaintModifiers)
-          :examples $ []
           :schema $ quote StructDef
         'PaintFocusEvent $ %{} 'CodeEntry (:doc "|Typed focus transition payload.")
           :code $ quote $ defstruct PaintFocusEvent (:focus-id String)
             :related-focus-id $ Option String
             :reason Tag
             :target calcit-paint.core/PaintTarget
-          :examples $ []
           :schema $ quote StructDef
         'PaintFrameEvent $ %{} 'CodeEntry (:doc "|Typed on-demand animation frame payload.")
           :code $ quote $ defstruct PaintFrameEvent (:frame Number) (:timestamp-ms Number) (:delta-ms Number) (:width Number) (:height Number) (:scale-factor Number)
-          :examples $ []
           :schema $ quote StructDef
         'PaintKeyboardEvent $ %{} 'CodeEntry (:doc "|Typed logical and physical keyboard payload.")
           :code $ quote $ defstruct PaintKeyboardEvent (:key-code Number) (:physical-key String) (:name String) (:modifiers calcit-paint.core/PaintModifiers)
             :focus-id $ Option String
             :shortcut? $ Option Bool
             :target calcit-paint.core/PaintTarget
-          :examples $ []
           :schema $ quote StructDef
         'PaintModifiers $ %{} 'CodeEntry (:doc "|Closed keyboard and pointer modifier state.")
           :code $ quote $ defstruct PaintModifiers (:shift? Bool) (:control? Bool) (:alt? Bool) (:super? Bool)
-          :examples $ []
           :schema $ quote StructDef
         'PaintPointerEvent $ %{} 'CodeEntry
           :doc "|Typed pointer, mouse, hover, cancellation, and wheel payload."
@@ -107,7 +91,6 @@
             :cancelled? $ Option Bool
             :reason $ Option Tag
             :unit $ Option Tag
-          :examples $ []
           :schema $ quote StructDef
         'PaintSceneDiagnostic $ %{} 'CodeEntry
           :doc "|Stable scene validation record; path and code are automation contracts while message may improve. / 稳定场景校验记录；path 与 code 是自动化契约，message 可持续改进。"
@@ -116,7 +99,6 @@
             :expected String
             :actual String
             :message String
-          :examples $ []
           :schema $ quote StructDef
         'PaintTarget $ %{} 'CodeEntry
           :doc "|Application-defined target values kept at one explicit open boundary."
@@ -124,7 +106,6 @@
             :action $ Option PaintValue
             :path $ Option PaintValue
             :data $ Option PaintValue
-          :examples $ []
           :schema $ quote StructDef
         'PaintTextInputEvent $ %{} 'CodeEntry
           :doc "|Typed IME composition and committed text payload."
@@ -133,19 +114,15 @@
             :cursor-end $ Option Number
             :cancelled? $ Option Bool
             :target calcit-paint.core/PaintTarget
-          :examples $ []
           :schema $ quote StructDef
-        'PaintValue $ %{} 'CodeEntry (:doc |)
+        'PaintValue $ %{} 'CodeEntry
           :code $ quote $ defunion PaintValue Tag String Number Bool (List PaintValue) (Set PaintValue) (Map PaintValue PaintValue)
-          :examples $ []
           :schema $ quote UnionDef
         'PaintWindowCloseEvent $ %{} 'CodeEntry (:doc "|Typed exactly-once window close payload.")
           :code $ quote $ defstruct PaintWindowCloseEvent (:reason Tag)
-          :examples $ []
           :schema $ quote StructDef
         'PaintWindowMetricsEvent $ %{} 'CodeEntry (:doc "|Typed logical window metrics and scale payload.")
           :code $ quote $ defstruct PaintWindowMetricsEvent (:width Number) (:height Number) (:scale-factor Number)
-          :examples $ []
           :schema $ quote StructDef
         'PaintWindowSizeEvent $ %{} 'CodeEntry (:doc "|Typed logical-size request acknowledgement.")
           :code $ quote $ defstruct PaintWindowSizeEvent (:status Tag) (:requested-width Number) (:requested-height Number)
@@ -153,29 +130,24 @@
             :actual-height $ Option Number
             :matched? $ Option Bool
             :scale-factor Number
-          :examples $ []
           :schema $ quote StructDef
         'PaintWindowThemeEvent $ %{} 'CodeEntry
           :doc "|Typed system theme payload: :light, :dark, or :unknown, plus whether it is the initial observation. / 强类型系统主题 payload：:light、:dark 或 :unknown，并标明是否为初始观测。"
           :code $ quote $ defstruct PaintWindowThemeEvent (:theme Tag) (:initial? Bool)
-          :examples $ []
           :schema $ quote StructDef
         'PaintWindowTitleEvent $ %{} 'CodeEntry (:doc "|Typed applied window-title acknowledgement.")
           :code $ quote $ defstruct PaintWindowTitleEvent (:title String)
-          :examples $ []
           :schema $ quote StructDef
         'WindowOptions $ %{} 'CodeEntry
           :doc "|Strict startup configuration for the single Paint window."
           :code $ quote $ defstruct WindowOptions (:title String) (:width Number) (:height Number) (:min-width Number) (:min-height Number) (:resizable? Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'blur! $ %{} 'CodeEntry (:doc |)
+        'blur! $ %{} 'CodeEntry
           :code $ quote $ defn blur! ()
             &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |clear_focus
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'check-resources! $ %{} 'CodeEntry (:doc |)
+        'check-resources! $ %{} 'CodeEntry
           :code $ quote $ defn check-resources! (scene)
             decode-map-as
               &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |check_resources scene
@@ -193,9 +165,8 @@
           :code $ quote $ defn close-window! ()
             &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |close_window
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'decode-paint-event-wire $ %{} 'CodeEntry (:doc |)
+        'decode-paint-event-wire $ %{} 'CodeEntry
           :code $ quote $ defn decode-paint-event-wire (event)
             if (enum? event)
               match event
@@ -317,31 +288,27 @@
                   PaintEvent :window-close $ decode-map-as payload PaintWindowCloseEvent
                 _ $ raise |unsupported-paint-wire-event
               raise |expected-paint-wire-enum
-          :examples $ []
           :schema $ quote $ Fn Raw (-> PaintEvent) (:generics Raw) (:open :decode)
           :tests $ [] $ %{} 'TestEntry (:name |accepts-distinct-nominal-enum)
             :code $ quote $ assert= (PaintEvent :ready)
               decode-paint-event-wire $ PaintEvent :ready
-        'focus! $ %{} 'CodeEntry (:doc |)
+        'focus! $ %{} 'CodeEntry
           :code $ quote $ defn focus! (id)
             &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |request_focus id
             , &unit
-          :examples $ []
           :schema $ quote $ Fn String (-> Unit)
-        'focused? $ %{} 'CodeEntry (:doc |)
+        'focused? $ %{} 'CodeEntry
           :code $ quote $ defn focused? (id)
             let
                 value $ &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |focused id
               match (try-decode-map-as value Bool)
                 (:ok result) result
                 _ $ raise "|Paint focused? expected a Bool"
-          :examples $ []
           :schema $ quote $ Fn String (-> Bool)
-        'launch-canvas! $ %{} 'CodeEntry (:doc |)
+        'launch-canvas! $ %{} 'CodeEntry
           :code $ quote $ defn launch-canvas! (cb)
             &blocking-dylib-edn-fn (get-dylib-path |/dylibs/libcalcit_paint) |launch_canvas $ fn (event) (cb event) :handled
             , &unit
-          :examples $ []
           :schema $ quote $ Fn
             Fn Dynamic (-> R) (:features :io :state)
             -> Unit
@@ -356,7 +323,6 @@
               cb $ decode-paint-event-wire event
               , :handled
             , &unit
-          :examples $ []
           :schema $ quote $ Fn WindowOptions
             Fn PaintEvent (-> R) (:features :io :state)
             -> Unit
@@ -367,28 +333,25 @@
           :code $ quote $ defn launch-canvas-with-options! (options cb)
             &blocking-dylib-edn-fn (get-dylib-path |/dylibs/libcalcit_paint) |launch_canvas_with_options options $ fn (event) (cb event) :handled
             , &unit
-          :examples $ []
           :schema $ quote $ Fn WindowOptions
             Fn Dynamic (-> R) (:features :io :state)
             -> Unit
             :generics R
             :features :io :state
             :open :host
-        'measure-paragraph! $ %{} 'CodeEntry (:doc |)
+        'measure-paragraph! $ %{} 'CodeEntry
           :code $ quote $ defn measure-paragraph! (data)
             decode-map-as
               &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |measure_paragraph data
               Map Tag Number
-          :examples $ []
           :schema $ quote $ Fn (Map Tag V)
             -> $ Map Tag Number
             :generics V
-        'measure-text! $ %{} 'CodeEntry (:doc |)
+        'measure-text! $ %{} 'CodeEntry
           :code $ quote $ defn measure-text! (data)
             decode-map-as
               &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |measure_text data
               Map Tag Number
-          :examples $ []
           :schema $ quote $ Fn (Map Tag V)
             -> $ Map Tag Number
             :generics V
@@ -397,7 +360,6 @@
           :code $ quote $ defn open-file-dialog! (options)
             &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |open_file_dialog options
             , &unit
-          :examples $ []
           :schema $ quote $ Fn PaintFileDialogOptions (-> Unit)
         'paint-event-from-ffi $ %{} 'CodeEntry
           :doc "|Strictly decode one native typed-event envelope into the public nominal protocol, validating system theme tags and accessibility selection payloads. / 严格将原生强类型事件 envelope 解码为公开 nominal 协议，并校验系统主题 tag 与无障碍 selection payload。"
@@ -536,11 +498,10 @@
                       assert= (Some |XY) (:text payload)
                       , &unit
                   _ $ raise |expected-accessibility-action
-        'push-drawing-data! $ %{} 'CodeEntry (:doc |)
+        'push-drawing-data! $ %{} 'CodeEntry
           :code $ quote $ defn push-drawing-data! (op data)
             &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |push_drawing_data op data
             , &unit
-          :examples $ []
           :schema $ quote $ Fn String T (-> Unit) (:generics T)
         'read-clipboard-text! $ %{} 'CodeEntry
           :doc "|Read UTF-8 text from the serialized system clipboard. / 从串行系统剪贴板读取 UTF-8 文本。"
@@ -550,35 +511,30 @@
               match (try-decode-map-as value String)
                 (:ok result) result
                 _ $ raise "|Paint clipboard read expected a String"
-          :examples $ []
           :schema $ quote $ Fn (-> String)
-        'render-to-png! $ %{} 'CodeEntry (:doc |)
+        'render-to-png! $ %{} 'CodeEntry
           :code $ quote $ defn render-to-png! (options)
             &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |render_to_png options
             , &unit
-          :examples $ []
           :schema $ quote $ Fn T (-> Unit) (:generics T)
-        'request-frame! $ %{} 'CodeEntry (:doc |)
+        'request-frame! $ %{} 'CodeEntry
           :code $ quote $ defn request-frame! ()
             &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |request_frame
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
         'request-window-size! $ %{} 'CodeEntry
           :doc "|Queue a positive finite logical-size request for the active Paint window."
           :code $ quote $ defn request-window-size! (width height)
             &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |request_window_size width height
             , &unit
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Unit)
         'save-file-dialog! $ %{} 'CodeEntry
           :doc "|Queue one native save-file dialog; its result is delivered later as :file-dialog-result. / 请求一个原生保存文件对话框；结果稍后以 :file-dialog-result 送达。"
           :code $ quote $ defn save-file-dialog! (options)
             &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |save_file_dialog options
             , &unit
-          :examples $ []
           :schema $ quote $ Fn PaintFileDialogOptions (-> Unit)
-        'set-resource-root! $ %{} 'CodeEntry (:doc |)
+        'set-resource-root! $ %{} 'CodeEntry
           :code $ quote $ defn set-resource-root! (path)
             &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |set_resource_root path
             , &unit
@@ -589,7 +545,6 @@
           :code $ quote $ defn set-window-title! (title)
             &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |set_window_title title
             , &unit
-          :examples $ []
           :schema $ quote $ Fn String (-> Unit)
         'validate-scene $ %{} 'CodeEntry
           :doc "|Return compatible path-prefixed diagnostic messages for a scene. Prefer validate-scene-structured for automation. / 返回场景的兼容 path 前缀诊断消息；自动化优先使用 validate-scene-structured。"
@@ -663,39 +618,32 @@
           :code $ quote $ defn write-clipboard-text! (text)
             &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_paint) |write_clipboard_text text
             , &unit
-          :examples $ []
           :schema $ quote $ Fn String (-> Unit)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns calcit-paint.core
-          :require
-            calcit-paint.$meta :refer $ calcit-dirname
-            calcit-paint.util :refer $ get-dylib-path
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns calcit-paint.core $ :require
+          calcit-paint.$meta :refer $ calcit-dirname
+          calcit-paint.util :refer $ get-dylib-path
     'calcit-paint.creative-art $ %{} 'FileEntry
       :defs $ {}
         '*export-status $ %{} 'CodeEntry
           :doc "|Visible export status for the runnable studio. / 可运行 studio 中显示的导出状态。"
           :code $ quote $ defref *export-status "|Press P to export / 按 P 导出"
-          :examples $ []
           :schema $ quote $ Ref String
         '*playing? $ %{} 'CodeEntry
           :doc "|Whether the one-shot frame chain is active. / one-shot frame 链是否活跃。"
           :code $ quote $ defref *playing? false
-          :examples $ []
           :schema $ quote $ Ref Bool
         '*seed $ %{} 'CodeEntry
           :doc "|Current deterministic artwork seed. / 当前确定性作品 seed。"
           :code $ quote $ defref *seed 17
-          :examples $ []
           :schema $ quote $ Ref Number
         '*time-ms $ %{} 'CodeEntry
           :doc "|Current animation time from the Paint frame clock. / 来自 Paint frame clock 的当前动画时间。"
           :code $ quote $ defref *time-ms 0
-          :examples $ []
           :schema $ quote $ Ref Number
         'ArtSceneValue $ %{} 'CodeEntry
           :doc "|Recursive value of a generated artwork scene map. / 生成的创意场景 Map 中的递归值。"
           :code $ quote $ defunion ArtSceneValue Tag String Number Bool (List ArtSceneValue) (Map Tag ArtSceneValue)
-          :examples $ []
           :schema $ quote UnionDef
         'build-art-scene $ %{} 'CodeEntry
           :doc "|Build the typed scene map shared by window rendering and offscreen export. / 构建窗口绘制与离屏导出共享的类型化场景 Map。"
@@ -849,7 +797,6 @@
               :background $ [] 232 36 8
               :scene $ build-art-scene seed time-ms |exported false
             , &unit
-          :examples $ []
           :schema $ quote $ Fn String Number Number (-> Unit)
         'export-current! $ %{} 'CodeEntry
           :doc "|Export the current artwork to creative-art.png. / 将当前作品导出到 creative-art.png。"
@@ -858,7 +805,6 @@
             render-art!
             println "|Exported creative-art.png / 已导出 creative-art.png"
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :state)
         'handle-event! $ %{} 'CodeEntry
           :doc "|Drive creative controls from the closed nominal PaintEvent protocol. / 通过封闭 nominal PaintEvent 协议驱动创作控制。"
@@ -889,7 +835,6 @@
                 println $ str "|Creative Art window closed / 创意绘制窗口已关闭: " $ :reason payload
               _ &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn PaintEvent (-> Unit) (:features :io :state)
         'main! $ %{} 'CodeEntry
           :doc "|Validate, then launch the runnable Creative Art Preview. / 完成校验后启动可运行的 Creative Art Preview。"
@@ -900,7 +845,6 @@
               WindowOptions :title "|Calcit Paint · Creative Art Preview" :width 960 :height 720 :min-width 960 :min-height 720 :resizable? false
               , handle-event!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :state)
         'regenerate! $ %{} 'CodeEntry
           :doc "|Advance the deterministic seed and redraw. / 递增确定性 seed 并重绘。"
@@ -910,12 +854,10 @@
             reset! *export-status "|Regenerated / 已重新生成"
             render-art!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :state)
         'reload! $ %{} 'CodeEntry
           :doc "|Redraw the artwork after a Calcit reload. / Calcit reload 后重绘作品。"
           :code $ quote $ defn reload! () (render-art!) (println "|Creative Art reloaded / 创意绘制已重载") &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :state)
         'render-art! $ %{} 'CodeEntry
           :doc "|Render the current creative state into the active Paint window. / 将当前创作状态绘制到活跃 Paint 窗口。"
@@ -923,14 +865,12 @@
             push-drawing-data! |reset-canvas! $ [] 232 36 8
             push-drawing-data! |render-canvas! $ build-art-scene @*seed @*time-ms @*export-status true
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :state)
         'seeded-unit $ %{} 'CodeEntry
           :doc "|Return a deterministic number in [0, 1] for one seed/index pair. / 为一组 seed/index 返回 [0, 1] 内的确定性数字。"
           :code $ quote $ defn seeded-unit (seed index)
             * 0.5 $ + 1 $ sin
               + (* seed 12.9898) (* index 78.233)
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
           :tests $ [] $ %{} 'TestEntry (:name |deterministic-unit-range)
             :code $ quote $ let
@@ -947,7 +887,6 @@
             render-art!
             if @*playing? (request-frame!) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :state)
         'validate-art-scene! $ %{} 'CodeEntry
           :doc "|Validate the generated preview through the structured public boundary before launch. / 启动前通过公开结构化边界校验生成的预览。"
@@ -956,54 +895,43 @@
                 diagnostics $ validate-scene-structured $ build-art-scene @*seed @*time-ms @*export-status true
               if (empty? diagnostics) &unit $ raise $ str |unexpected-creative-art-diagnostics: diagnostics
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns calcit-paint.creative-art
-          :require $ calcit-paint.core :refer $ WindowOptions PaintEvent launch-canvas-typed! push-drawing-data! render-to-png! request-frame! close-window! validate-scene-structured
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns calcit-paint.creative-art $ :require
+          calcit-paint.core :refer $ WindowOptions PaintEvent launch-canvas-typed! push-drawing-data! render-to-png! request-frame! close-window! validate-scene-structured
     'calcit-paint.main $ %{} 'FileEntry
       :defs $ {}
-        '*accessibility-value $ %{} 'CodeEntry (:doc |)
+        '*accessibility-value $ %{} 'CodeEntry
           :code $ quote $ defref *accessibility-value |Draft
-          :examples $ []
           :schema $ quote $ Ref String
-        '*animation-active? $ %{} 'CodeEntry (:doc |)
+        '*animation-active? $ %{} 'CodeEntry
           :code $ quote $ defref *animation-active? false
-          :examples $ []
           :schema $ quote $ Ref Bool
-        '*animation-time-ms $ %{} 'CodeEntry (:doc |)
+        '*animation-time-ms $ %{} 'CodeEntry
           :code $ quote $ defref *animation-time-ms 0
-          :examples $ []
           :schema $ quote $ Ref Number
-        '*clipboard-status $ %{} 'CodeEntry (:doc |)
+        '*clipboard-status $ %{} 'CodeEntry
           :code $ quote $ defref *clipboard-status |clipboard:idle
-          :examples $ []
           :schema $ quote $ Ref String
-        '*file-drop-status $ %{} 'CodeEntry (:doc |)
+        '*file-drop-status $ %{} 'CodeEntry
           :code $ quote $ defref *file-drop-status |file-drop:idle
-          :examples $ []
           :schema $ quote $ Ref String
-        '*pointer-dirty? $ %{} 'CodeEntry (:doc |)
+        '*pointer-dirty? $ %{} 'CodeEntry
           :code $ quote $ defref *pointer-dirty? false
-          :examples $ []
           :schema $ quote $ Ref Bool
-        '*pointer-status $ %{} 'CodeEntry (:doc |)
+        '*pointer-status $ %{} 'CodeEntry
           :code $ quote $ defref *pointer-status |hover:idle
-          :examples $ []
           :schema $ quote $ Ref String
-        '*selection-end $ %{} 'CodeEntry (:doc |)
+        '*selection-end $ %{} 'CodeEntry
           :code $ quote $ defref *selection-end 0
-          :examples $ []
           :schema $ quote $ Ref Number
-        '*selection-start $ %{} 'CodeEntry (:doc |)
+        '*selection-start $ %{} 'CodeEntry
           :code $ quote $ defref *selection-start 0
-          :examples $ []
           :schema $ quote $ Ref Number
-        '*system-theme $ %{} 'CodeEntry (:doc |)
+        '*system-theme $ %{} 'CodeEntry
           :code $ quote $ defref *system-theme :unknown
-          :examples $ []
           :schema $ quote $ Ref Tag
-        'export-offscreen-demo! $ %{} 'CodeEntry (:doc |)
+        'export-offscreen-demo! $ %{} 'CodeEntry
           :code $ quote $ defn export-offscreen-demo! ()
             render-to-png! $ {} (:path |offscreen-demo.png) (:width 360) (:height 180)
               :background $ [] 225 25 12
@@ -1031,33 +959,29 @@
                       :align :left
             println "|Exported offscreen-demo.png / 已导出离屏快照"
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
-        'handle-file-dialog-event! $ %{} 'CodeEntry (:doc |)
+        'handle-file-dialog-event! $ %{} 'CodeEntry
           :code $ quote $ defn handle-file-dialog-event! (payload)
             reset! *file-drop-status $ str-spaced :file-dialog (:operation payload) (:status payload) (:request-id payload) (:path payload) (:error payload)
             reset! *pointer-dirty? true
             request-frame!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn PaintFileDialogEvent (-> Unit) (:features :state)
-        'handle-file-event! $ %{} 'CodeEntry (:doc |)
+        'handle-file-event! $ %{} 'CodeEntry
           :code $ quote $ defn handle-file-event! (kind payload)
             reset! *file-drop-status $ str-spaced kind
               :value $ :path payload
               , |@ (:x payload) (:y payload)
             reset! *pointer-dirty? true
             request-frame!
-          :examples $ []
           :schema $ quote $ Fn Tag calcit-paint.core/PaintFileEvent (-> Unit) (:features :state)
-        'handle-file-hover-cancel! $ %{} 'CodeEntry (:doc |)
+        'handle-file-hover-cancel! $ %{} 'CodeEntry
           :code $ quote $ defn handle-file-hover-cancel! (payload)
             reset! *file-drop-status $ str-spaced :file-hover-cancel |@ (:x payload) (:y payload)
             reset! *pointer-dirty? true
             request-frame!
-          :examples $ []
           :schema $ quote $ Fn calcit-paint.core/PaintFileHoverCancelEvent (-> Unit) (:features :state)
-        'handle-paint-event! $ %{} 'CodeEntry (:doc |)
+        'handle-paint-event! $ %{} 'CodeEntry
           :code $ quote $ defn handle-paint-event! (event)
             match event
               (:ready) (request-frame!)
@@ -1156,9 +1080,8 @@
               (:window-size-request payload) (println |window-size-request: payload)
               (:window-close payload) (println |window-close: payload)
             , &unit
-          :examples $ []
           :schema $ quote $ Fn PaintEvent (-> Unit) (:features :io :state)
-        'handle-target-event! $ %{} 'CodeEntry (:doc |)
+        'handle-target-event! $ %{} 'CodeEntry
           :code $ quote $ defn handle-target-event! (kind target captured?)
             match
               match (:action target)
@@ -1198,21 +1121,18 @@
                 reset! *pointer-dirty? true
                 request-frame!
               _ $ println |event: kind target
-          :examples $ []
           :schema $ quote $ Fn Tag PaintTarget Bool (-> Unit) (:features :io :state)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (println |started)
             println $ measure-text! $ {} (:text "|Text layout / 文本排版") (:size 24) (:font-family |monospace) (:weight 700) (:style :italic) (:baseline :middle)
             println $ measure-paragraph! $ {} (:text "|Paragraph measurement / 段落测量") (:max-width 260) (:size 20) (:line-height 28) (:max-lines 2) (:ellipsis "|…")
             validate-scene-demo!
             render! true
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () (render! false) (println "|reloads 19")
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :state)
-        'render! $ %{} 'CodeEntry (:doc |)
+        'render! $ %{} 'CodeEntry
           :code $ quote $ defn render! (start-loop?)
             push-drawing-data! |reset-canvas! $ if (= @*system-theme :dark) ([] 225 24 12)
               if (= @*system-theme :light) ([] 200 50 30) ([] 210 32 18)
@@ -1714,17 +1634,15 @@
                 WindowOptions :title "|Calcit Paint · typed events / 强类型事件" :width 1100 :height 760 :min-width 720 :min-height 520 :resizable? true
                 fn (event) (handle-paint-event! event)
               , &unit
-          :examples $ []
           :schema $ quote $ Fn Bool (-> Unit) (:features :io :state)
-        'toggle-animation! $ %{} 'CodeEntry (:doc |)
+        'toggle-animation! $ %{} 'CodeEntry
           :code $ quote $ defn toggle-animation! ()
             if @*animation-active?
               do (reset! *animation-active? false) (render! false)
               do (reset! *animation-active? true) (request-frame!)
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :state)
-        'validate-scene-demo! $ %{} 'CodeEntry (:doc |)
+        'validate-scene-demo! $ %{} 'CodeEntry
           :code $ quote $ defn validate-scene-demo! ()
             let
                 valid-scene $ {} (:type :group)
@@ -1742,11 +1660,10 @@
                 println "|expected validation diagnostics / 预期校验诊断: " invalid-diagnostics
                 raise $ str "|expected two invalid-scene diagnostics, got: " invalid-diagnostics
               , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns calcit-paint.main
-          :require $ calcit-paint.core :refer $ WindowOptions PaintEvent PaintTarget PaintFileDialogOptions PaintFileDialogFilter PaintFileDialogEvent launch-canvas-typed! push-drawing-data! measure-text! measure-paragraph! focus! render-to-png! validate-scene request-frame! set-window-title! request-window-size! close-window! read-clipboard-text! write-clipboard-text! open-file-dialog! save-file-dialog!
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns calcit-paint.main $ :require
+          calcit-paint.core :refer $ WindowOptions PaintEvent PaintTarget PaintFileDialogOptions PaintFileDialogFilter PaintFileDialogEvent launch-canvas-typed! push-drawing-data! measure-text! measure-paragraph! focus! render-to-png! validate-scene request-frame! set-window-title! request-window-size! close-window! read-clipboard-text! write-clipboard-text! open-file-dialog! save-file-dialog!
     'calcit-paint.ui $ %{} 'FileEntry
       :defs $ {}
         'ButtonOptions $ %{} 'CodeEntry
@@ -1759,7 +1676,6 @@
             :fill-color $ Option $ List Number
             :text-color $ Option $ List Number
             :text-size $ Option Number
-          :examples $ []
           :schema $ quote StructDef
         'IconLabelOptions $ %{} 'CodeEntry
           :doc "|Options for a decorative icon + label group. / 装饰性 icon + label group 的选项。"
@@ -1770,15 +1686,12 @@
             :text-color $ Option $ List Number
             :text-size $ Option Number
             :baseline $ Option Tag
-          :examples $ []
           :schema $ quote StructDef
-        'IconSceneValue $ %{} 'CodeEntry (:doc |)
+        'IconSceneValue $ %{} 'CodeEntry
           :code $ quote $ defunion IconSceneValue Tag String Number (List IconSceneValue) (Map Tag IconSceneValue)
-          :examples $ []
           :schema $ quote UnionDef
-        'SceneField $ %{} 'CodeEntry (:doc |)
+        'SceneField $ %{} 'CodeEntry
           :code $ quote $ defunion SceneField Tag String Number Bool (List SceneField) (Map Tag SceneField)
-          :examples $ []
           :schema $ quote UnionDef
         'TextInputOptions $ %{} 'CodeEntry
           :doc "|Options for an explicit :text-input focus area with an accessibility value. / 显式 :text-input focus area 的选项，带无障碍 value。"
@@ -1793,7 +1706,6 @@
             :line-width $ Option Number
             :text-color $ Option $ List Number
             :text-size $ Option Number
-          :examples $ []
           :schema $ quote StructDef
         'TouchContainerOptions $ %{} 'CodeEntry
           :doc "|Options for a labelled accessible touch container, including an optional :role, stroke, and nested children. / 带标签的可访问 touch 容器选项，包含可选 :role、描边与嵌套 children。"
@@ -1809,7 +1721,6 @@
             :children $ Option $ List PaintValue
             :text-color $ Option $ List Number
             :text-size $ Option Number
-          :examples $ []
           :schema $ quote StructDef
         'button $ %{} 'CodeEntry
           :doc "|Build one accessible touch-area button scene map with a centered label; :action/:path/:data stay explicit and are never hidden. / 构建一个带居中标签的可访问 touch-area button scene map；:action/:path/:data 保持显式，不会被隐藏。"
@@ -1878,7 +1789,6 @@
                     :baseline :middle
                     :align :center
                 Map Tag PaintValue
-          :examples $ []
           :schema $ quote $ Fn ButtonOptions
             -> $ Map Tag PaintValue
         'demo-scene $ %{} 'CodeEntry
@@ -2046,28 +1956,25 @@
                 scene $ touch-container $ TouchContainerOptions :id |test-card :label |Card :role :button :x 1 :y 2 :dx 10 :dy 20
               assert= ([]) (validate-scene scene)
               , &unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns calcit-paint.ui
-          :require $ calcit-paint.core :refer $ validate-scene PaintValue
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns calcit-paint.ui $ :require
+          calcit-paint.core :refer $ validate-scene PaintValue
     'calcit-paint.util $ %{} 'FileEntry
       :defs $ {}
-        'get-dylib-ext $ %{} 'CodeEntry (:doc |)
+        'get-dylib-ext $ %{} 'CodeEntry
           :code $ quote $ defmacro get-dylib-ext ()
             match (&get-os) (:macos |.dylib) (:windows |.dll) (_ |.so)
-          :examples $ []
           :schema $ quote $ Macro
             -> $ Expr String
             :capabilities :platform-read
-        'get-dylib-path $ %{} 'CodeEntry (:doc |)
+        'get-dylib-path $ %{} 'CodeEntry
           :code $ quote $ defn get-dylib-path (p)
             str (or-current-path calcit-dirname) p $ get-dylib-ext
-          :examples $ []
           :schema $ quote $ Fn String (-> String)
-        'or-current-path $ %{} 'CodeEntry (:doc |)
+        'or-current-path $ %{} 'CodeEntry
           :code $ quote $ defn or-current-path (p)
             if (blank? p) |. p
-          :examples $ []
           :schema $ quote $ Fn String (-> String)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns calcit-paint.util
-          :require $ calcit-paint.$meta :refer $ calcit-dirname calcit-filename
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns calcit-paint.util $ :require
+          calcit-paint.$meta :refer $ calcit-dirname calcit-filename
