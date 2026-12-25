@@ -1,5 +1,7 @@
 ## Calcit Paint
 
+在线源码浏览：<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/calcit-paint" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>
+
 正式版 **0.2.28** 配对正式 Calcit **0.66.0**（已发布 **0.2.27** 配对预发布 Calcit **0.66.0-rc.1**，已发布 **0.2.26** 配对预发布 Calcit **0.65.0-rc.1**，已发布 **0.2.25** 配对正式 Calcit **0.64.0**，已发布 **0.2.24** 配对预发布 Calcit **0.62.0-alpha.5**，已发布 **0.2.23** 配对 0.60.1，已发布 **0.2.22** 配对 0.58.2，已发布 **0.2.21** 配对 0.58.1，已发布 **0.2.20** 配对 0.58.0，**0.2.19** 配对 0.57.0，**0.2.18** 配对 0.53.0，**0.2.17** 配对 0.52.0，**0.2.16** 配对 0.45.1）。下游升级后需重新构建对应平台的
 Paint 原生库。共享 `calcit_native_ffi` 仍为 0.1.3，buffer/blocking ABI 使用 v1。
 release 构建保留符号，以避免 macOS 27.2 / Rust 1.94 下观察到的动态库加载失败；文件体积可能增加。
