@@ -33,10 +33,11 @@ jobs:
         with:
           components: clippy,rustfmt
           cache: false
-      - uses: calcit-lang/setup-calcit@v1.6.1
+      - uses: calcit-lang/setup-calcit@v1.7.0
         with:
           deps-file: deps.cirru
           tools: calcit,caps
+          caps-version: "0.3.1"
       - name: Install native test dependencies
         run: |
           # The hosted runner adds Chrome's unrelated apt source, which can be
